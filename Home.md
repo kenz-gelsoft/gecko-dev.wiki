@@ -8,6 +8,10 @@ See [Haiku forum post](https://discuss.haiku-os.org/t/progress-on-porting-firefo
 
 It compiles, but doesn't work. It immediately crashes. Waiting for underlying Wayland compatibility layer will support EGL.
 
+## Build prerequisite
+
+* Python3, pip
+
 ## How to build
 
 1. Checkout source code
@@ -15,7 +19,8 @@ It compiles, but doesn't work. It immediately crashes. Waiting for underlying Wa
     ~src> git clone --filter=blob:none -b haiku102 https://github.com/kenz-gelsoft/gecko-dev.git
     ```
     * Haiku sometimes fail to clone such a large history. Specifying `--filter=blob:none` helps.
-2. Run `./mach bootstrap` (First time only)<br>This is Firefox's bootstraping script to set up build enviroment
+    * It takes about one hour,  consumes about 5GB disk space.
+2. Run `./mach bootstrap` (First time only)<br>This is Firefox's bootstraping script to set up build enviroment. It takes 5-10min.
     ```
     ~> cd src/gecko-dev/
     ~/src/gecko-dev> ./mach bootstrap
@@ -128,6 +133,8 @@ It compiles, but doesn't work. It immediately crashes. Waiting for underlying Wa
     * Or just `ln -s haiku_buildconfig_dbg mozconfig`
 4. Run `./mach build`
     * This should build Firefox successfully if enough dependencies was already installed.
+    * It may take long time, 3 hours or so, depending on your PC spec.
+    * Finally it spends 20-30GB of disk space when the build completes.
 
 ## How to run
 
