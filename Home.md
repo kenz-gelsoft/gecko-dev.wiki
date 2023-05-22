@@ -10,7 +10,7 @@ It compiles, but doesn't work. It immediately crashes. Waiting for underlying Wa
 
 ## Build prerequisite
 
-* **Memory: ** (maybe) 8GB RAM required (failed with 4GB), 16GB RAM known to enough (I tested).
+* **Memory:** (maybe) 8GB RAM required (failed with 4GB), 16GB RAM known to enough (I tested).
 * **Disk Space:** At least 30GB of free disk space.
 * Python3, pip.
 
