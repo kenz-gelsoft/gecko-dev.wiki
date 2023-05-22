@@ -10,9 +10,13 @@ It compiles, but doesn't work. It immediately crashes. Waiting for underlying Wa
 
 ## Build prerequisite
 
-* Python3, pip
+* **Memory: ** (maybe) 8GB RAM required (failed with 4GB), 16GB RAM known to enough (I tested).
+* **Disk Space:** At least 30GB of free disk space.
+* Python3, pip.
 
 ## How to build
+
+Basically, it is the Haiku version of [Building Firefox On Linux](https://firefox-source-docs.mozilla.org/setup/linux_build.html). There are some different or tricky part.
 
 1. Checkout source code
     ```
