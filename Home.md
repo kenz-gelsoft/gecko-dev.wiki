@@ -1,8 +1,8 @@
 # Firefox for Haiku OS
 
-I'm working to port the Firefox web browser to [Haiku OS](https://www.haiku-os.org/).
+I'm working to port the Firefox web browser to the [Haiku OS](https://www.haiku-os.org/).
 
-See [Haiku forum post](https://discuss.haiku-os.org/t/progress-on-porting-firefox/13493) for project progress.
+See [my Haiku forum post](https://discuss.haiku-os.org/t/progress-on-porting-firefox/13493) for the project progress.
 
 ## Current status
 
@@ -10,21 +10,21 @@ It compiles, but doesn't work. It immediately crashes. Waiting for underlying Wa
 
 ## Build prerequisite
 
-* **Memory:** (maybe) 8GB RAM required (failed with 4GB), 16GB RAM known to enough (I tested).
+* **Memory:** (maybe) 8GB RAM required (failed with 4GB), 16GB RAM known to work (I tested).
 * **Disk Space:** At least 30GB of free disk space.
-* Python3, pip.
+* Python3, pip(3) installed.
 
 ## How to build
 
-Basically, it is the Haiku version of [Building Firefox On Linux](https://firefox-source-docs.mozilla.org/setup/linux_build.html). There are some different or tricky part.
+Basically, it is the Haiku version of [Building Firefox On Linux](https://firefox-source-docs.mozilla.org/setup/linux_build.html). There are some difference or tricky part.
 
 1. Checkout source code
     ```
     ~src> git clone --filter=blob:none -b haiku102 https://github.com/kenz-gelsoft/gecko-dev.git
     ```
-    * Haiku sometimes fail to clone such a large history. Specifying `--filter=blob:none` helps.
-    * It takes about one hour,  consumes about 5GB disk space.
-2. Run `./mach bootstrap` (First time only)<br>This is Firefox's bootstraping script to set up build enviroment. It takes 5-10min.
+    * Haiku sometimes fail to clone repo with such a large history. Specifying `--filter=blob:none` helps.
+    * It takes about one hour,  consumes about 5GB of disk space.
+2. Run `./mach bootstrap` (First time only)<br>This is Firefox's bootstraping script to set up your build enviroment. It takes 5-10min.
     ```
     ~> cd src/gecko-dev/
     ~/src/gecko-dev> ./mach bootstrap
@@ -47,15 +47,15 @@ Basically, it is the Haiku version of [Building Firefox On Linux](https://firefo
       5. SpiderMonkey JavaScript engine
     Your choice: 2
     ```
-    * Select 2. Artifact mode is not supported on Haiku.
+    * Choose 2. Artifact mode is not supported on Haiku.
     * Additionally, will be asked if you consent build-time data collection by Mozilla. You can decline this safely.
     ```
     Collecting glean-sdk==44.1.1
     (snip)
     Could not install glean-sdk, so telemetry will not be collected. Continuing.
     ```
-    * Failed to build glean-sdk, please ignore.
-    * Glean is telemetry library Mozilla uses, we don't use it (at least now).
+    * Failed to build the glean-sdk, please ignore.
+    * Glean is the telemetry library Mozilla uses, we don't use it (at least now).
     ```
     Collecting psutil<=5.8.0,>=5.4.2
       Using cached psutil-5.8.0.tar.gz (470 kB)
@@ -68,7 +68,7 @@ Basically, it is the Haiku version of [Building Firefox On Linux](https://firefo
     Could not install psutil, so telemetry will be missing some data. Continuing.
     ```
     * bootstrap script try to find a version to compile, but all of these versions doesn't support Haiku, it fails.
-    * this is also for telemetry. So you can ignore this for now.
+    * This is also for telemetry. So you can ignore this for now.
     ```
     Requirement already satisfied: zstandard<=0.17.0,>=0.11.1 in /boot/home/.mozbuild/srcdirs/gecko-dev-843dd7383fa7/_virtualenvs/mach/non-packaged/lib/python3.9/site-packages (0.17.0)
     (snip)
@@ -96,8 +96,8 @@ Basically, it is the Haiku version of [Building Firefox On Linux](https://firefo
     nodejs16-16.11.1-1 from repository system is already installed.
     Nothing to do.
     ```
-    * bootstrap script install (part of) required packages using Haiku's pkgman.
-        * Please file a Issue or ping me if your build fails with absense of some Haiku pacakges. I'll add them to required package list.
+    * bootstrap script installs (part of) required packages using Haiku's pkgman.
+        * Please file a issue or ping me if your build fails with absense of some Haiku pacakges. I'll add them to required package list.
     ```
     Your version of Mercurial (6.0.1) is sufficiently modern.
     Your version of Rust (1.69.0) is new enough.
@@ -108,7 +108,7 @@ Basically, it is the Haiku version of [Building Firefox On Linux](https://firefo
     Would you like to run a few configuration steps to ensure Git is
     optimally configured? (Yn): 
     ```
-    * Select `N`. Maybe this set up your git environment for upstreaming patches to Mozilla. But I've not tested yet.
+    * Choose `N`. Maybe this will set up your git environment for upstreaming patches to Mozilla. But I've not yet tested.
     ```
     Executing as root: pkgman install npm
     100% repochecksum-1 [65 bytes]
@@ -126,19 +126,19 @@ Basically, it is the Haiku version of [Building Firefox On Linux](https://firefo
     Nothing to do.
     Will you be submitting commits to Mozilla? (Yn): 
     ```
-    * Select `N`. Maybe this set up Mercurial or git-cinnabar to upstream patches to Mozilla. I've not tested yet this too.
+    * Choose `N`. Maybe this will set up Mercurial or git-cinnabar to upstream patches to Mozilla. I've not yet tested this too.
     ```
 
     Your system should be ready to build Firefox for Desktop!
 
     ~/src/gecko-dev> 
     ```
-    * Done! If you lucky enough, you can start building Firefox on your working copy now.
+    * Done! If you are lucky enough, you can start building Firefox on your working copy now.
 3. Write `mozconfig` script
     * Or just `ln -s haiku_buildconfig_dbg mozconfig`
 4. Run `./mach build`
-    * This should build Firefox successfully if enough dependencies was already installed.
-    * It may take long time, 3 hours or so, depending on your PC spec.
+    * This should build Firefox successfully if enough dependencies were already installed.
+    * It may take long time, 3 hours or so, depending on your PC power.
     * Finally it spends 20-30GB of disk space when the build completes.
 
 ## How to run
@@ -148,7 +148,8 @@ export MOZ_ANDROID_LIBDIR=your/checkout/dir/obj-ff-dbg/dist/bin/
 export WAYLAND_DISPLAY=:0
 ./mach run
 ```
-* set `MOZ_ANDROID_LIBDIR` the directory built firefox binary. Normally this is obj-*/dist/bin in the source directory.
+* Set `MOZ_ANDROID_LIBDIR` environment variable to the directory built firefox binary. Normally this is obj-*/dist/bin in the source directory.
+* `ANDROID` sounds weird, due to re-using android code path to pass the build. We'll fix this.
 
 This should crash at following callstack now.
 
