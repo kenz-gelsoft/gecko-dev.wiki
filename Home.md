@@ -6,7 +6,7 @@ See [my Haiku forum post](https://discuss.haiku-os.org/t/progress-on-porting-fir
 
 ## Current status
 
-It compiles, but doesn't work. It immediately crashes. Waiting for underlying Wayland compatibility layer will support EGL.
+It compiles, but doesn't work. It immediately crashes. Waiting for [underlying Wayland compatibility layer will support EGL](https://github.com/X547/wayland-server/issues/6).
 
 ## Build prerequisite
 
@@ -24,7 +24,7 @@ Basically, it is the Haiku version of [Building Firefox On Linux](https://firefo
     ```
     * Haiku sometimes fail to clone repo with such a large history. Specifying `--filter=blob:none` helps.
     * It takes about one hour,  consumes about 5GB of disk space.
-2. Run `./mach bootstrap` (First time only)<br>This is Firefox's bootstraping script to set up your build enviroment. It takes 5-10min.
+2. Run `./mach bootstrap` (First time only)<br>This is Firefox's bootstraping script to set up your build enviroment. It takes 5-10min. See [this page for mach detail](https://firefox-source-docs.mozilla.org/mach/index.html).
     ```
     ~> cd src/gecko-dev/
     ~/src/gecko-dev> ./mach bootstrap
@@ -134,8 +134,8 @@ Basically, it is the Haiku version of [Building Firefox On Linux](https://firefo
     ~/src/gecko-dev> 
     ```
     * Done! If you are lucky enough, you can start building Firefox on your working copy now.
-3. Write `mozconfig` script
-    * Or just `ln -s haiku_buildconfig_dbg mozconfig`
+3. Write [`mozconfig` script](https://firefox-source-docs.mozilla.org/build/buildsystem/mozconfigs.html)
+    * Or just `ln -s haiku_buildconfig_dbg mozconfig` in this branch.
 4. Run `./mach build`
     * This should build Firefox successfully if enough dependencies were already installed.
     * It may take long time, 3 hours or so, depending on your PC power.
