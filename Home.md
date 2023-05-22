@@ -48,6 +48,7 @@ Basically, it is the Haiku version of [Building Firefox On Linux](https://firefo
     Your choice: 2
     ```
     * Select 2. Artifact mode is not supported on Haiku.
+    * Additionally, will be asked if you consent build-time data collection by Mozilla. You can decline this safely.
     ```
     Collecting glean-sdk==44.1.1
     (snip)
