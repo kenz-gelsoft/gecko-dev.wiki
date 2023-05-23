@@ -134,9 +134,19 @@ Basically, it is the Haiku version of [Building Firefox On Linux](https://firefo
     ~/src/gecko-dev> 
     ```
     * Done! If you are lucky enough, you can start building Firefox on your working copy now.
-3. Write [`mozconfig` script](https://firefox-source-docs.mozilla.org/build/buildsystem/mozconfigs.html)
+3. Build `cbindgen` from git
+    ```
+    > git clone https://github.com/mozilla/cbindgen.git
+    > cd cbindgen
+    > cargo build --release
+    > export PATH=path/to/cbindgen/target/release:$PATH
+    ```
+    * newer than `cbindgen v0.24.3` is required to generate C binding for rust crates successfully.
+    * non-release build or `cargo install --profile release` failed for some reason.
+    * `cargo build --release` and use the built binary worked for me.
+4. Write [`mozconfig` script](https://firefox-source-docs.mozilla.org/build/buildsystem/mozconfigs.html)
     * Or just `ln -s haiku_buildconfig_dbg mozconfig` in this branch.
-4. Run `./mach build`
+5. Run `./mach build`
     * This should build Firefox successfully if enough dependencies were already installed.
     * It may take long time, 3 hours or so, depending on your PC power.
     * Finally it spends 20-30GB of disk space when the build completes.
