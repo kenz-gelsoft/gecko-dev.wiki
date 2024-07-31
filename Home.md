@@ -189,4 +189,4 @@ Active Threads:
 		0x7f6f8a78fa20	0x10689396ae3	runtime_loader + 0x103 
 		00000000	0x7ffffecfc258	commpage_thread_exit + 0 
 ```
-- or other output
+- or [other](https://github.com/kenz-gelsoft/gecko-dev/issues/11#issuecomment-2260921553) [output](https://github.com/kenz-gelsoft/gecko-dev/issues/11#issuecomment-2261525040)
