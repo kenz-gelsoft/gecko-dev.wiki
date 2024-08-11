@@ -32,6 +32,111 @@ See [my Haiku forum post](https://discuss.haiku-os.org/t/progress-on-porting-fir
 
 ## How to build (This and following steps needs to be updated!!)
 
+(WIP)
+```
+~/src/gecko-dev> ./mach bootstrap
+
+Note on Artifact Mode:
+
+Artifact builds download prebuilt C++ components rather than building
+them locally. Artifact builds are faster!
+
+Artifact builds are recommended for people working on Firefox or
+Firefox for Android frontends, or the GeckoView Java API. They are unsuitable
+for those working on C++ code. For more information see:
+https://firefox-source-docs.mozilla.org/contributing/build/artifact_builds.html.
+
+Please choose the version of Firefox you want to build (see note above):
+  1. Firefox for Desktop Artifact Mode [default]
+  2. Firefox for Desktop
+  3. GeckoView/Firefox for Android Artifact Mode
+  4. GeckoView/Firefox for Android
+  5. SpiderMonkey JavaScript engine
+Your choice: 2
+```
+```
+Collecting glean-sdk==60.1.1
+  Using cached glean_sdk-60.1.1.tar.gz (228 kB)
+  Installing build dependencies ... error
+  error: subprocess-exited-with-error
+  
+  × pip subprocess to install build dependencies did not run successfully.
+  │ exit code: 1
+  ╰─> [739 lines of output]
+(snip)
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+error: subprocess-exited-with-error
+
+× pip subprocess to install build dependencies did not run successfully.
+│ exit code: 1
+╰─> See above for output.
+
+note: This error originates from a subprocess, and is likely not a problem with pip.
+Could not install glean-sdk, so telemetry will not be collected. Continuing.
+```
+```
+Collecting psutil<=5.9.4,>=5.4.2
+  Using cached psutil-5.9.4.tar.gz (485 kB)
+  Installing build dependencies ... done
+  Getting requirements to build wheel ... error
+  error: subprocess-exited-with-error
+  
+  × Getting requirements to build wheel did not run successfully.
+  │ exit code: 1
+  ╰─> [1 lines of output]
+      platform haiku1 is not supported
+      [end of output]
+  
+  note: This error originates from a subprocess, and is likely not a problem with pip.
+error: subprocess-exited-with-error
+
+× Getting requirements to build wheel did not run successfully.
+│ exit code: 1
+╰─> See above for output.
+
+note: This error originates from a subprocess, and is likely not a problem with pip.
+Could not install psutil, so telemetry will be missing some data. Continuing.
+```
+```
+Executing as root: pkgman install dbus_glib_devel gtk3_devel llvm12 nasm nodejs16
+  100% repochecksum-1 [65 bytes]
+Validating checksum for Haiku...done.
+  100% repochecksum-1 [64 bytes]
+Validating checksum for HaikuPorts...done.
+Encountered problems:
+problem 1: package llvm17-17.0.6-3 conflicts with llvm12 provided by llvm12-12.0.1-8
+  solution 1:
+    - allow deinstallation of llvm17-17.0.6-3
+  solution 2:
+    - do not install "providing llvm12"
+Please select a solution, skip the problem for now or quit.
+select [1...2/s/q]: 2
+Nothing to do.
+Your version of Rust (1.79.0) is new enough.
+
+Mozilla recommends using git-cinnabar to work with mozilla-central (or
+mozilla-unified).
+
+Would you like to run a few configuration steps to ensure Git is
+optimally configured? (Yn): n
+```
+```
+Will you be submitting commits to Mozilla? (Yn): n
+
+Paste the lines between the chevrons (>>> and <<<) into
+/boot/home/src/gecko-dev/mozconfig:
+
+>>>
+
+<<<
+
+Your system should be ready to build Firefox for Desktop!
+
+~/src/gecko-dev> 
+```
+
 Basically, it is the Haiku version of [Building Firefox On Linux](https://firefox-source-docs.mozilla.org/setup/linux_build.html). There are some difference or tricky part.
 
 1. Checkout source code
