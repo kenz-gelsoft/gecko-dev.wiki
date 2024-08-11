@@ -13,7 +13,7 @@ See [my Haiku forum post](https://discuss.haiku-os.org/t/progress-on-porting-fir
 
 ## Build prerequisite
 
-* **Memory:** (maybe) 8GB RAM required, 96GB RAM known to work (I tested).
+* **Memory:** (maybe) 8GB RAM required, 96GB RAM known to work (I tested). 16GB RAM may work (worked on haiku102 branch).
 * **Disk Space:** At least 30GB of free disk space.
 * Python3, pip(3) installed.
 * `cbindgen` installed manually.
@@ -30,118 +30,13 @@ See [my Haiku forum post](https://discuss.haiku-os.org/t/progress-on-porting-fir
      0:10.29 /bin/cbindgen.
     ```
 
-## How to build (This and following steps needs to be updated!!)
-
-(WIP)
-```
-~/src/gecko-dev> ./mach bootstrap
-
-Note on Artifact Mode:
-
-Artifact builds download prebuilt C++ components rather than building
-them locally. Artifact builds are faster!
-
-Artifact builds are recommended for people working on Firefox or
-Firefox for Android frontends, or the GeckoView Java API. They are unsuitable
-for those working on C++ code. For more information see:
-https://firefox-source-docs.mozilla.org/contributing/build/artifact_builds.html.
-
-Please choose the version of Firefox you want to build (see note above):
-  1. Firefox for Desktop Artifact Mode [default]
-  2. Firefox for Desktop
-  3. GeckoView/Firefox for Android Artifact Mode
-  4. GeckoView/Firefox for Android
-  5. SpiderMonkey JavaScript engine
-Your choice: 2
-```
-```
-Collecting glean-sdk==60.1.1
-  Using cached glean_sdk-60.1.1.tar.gz (228 kB)
-  Installing build dependencies ... error
-  error: subprocess-exited-with-error
-  
-  × pip subprocess to install build dependencies did not run successfully.
-  │ exit code: 1
-  ╰─> [739 lines of output]
-(snip)
-      [end of output]
-  
-  note: This error originates from a subprocess, and is likely not a problem with pip.
-error: subprocess-exited-with-error
-
-× pip subprocess to install build dependencies did not run successfully.
-│ exit code: 1
-╰─> See above for output.
-
-note: This error originates from a subprocess, and is likely not a problem with pip.
-Could not install glean-sdk, so telemetry will not be collected. Continuing.
-```
-```
-Collecting psutil<=5.9.4,>=5.4.2
-  Using cached psutil-5.9.4.tar.gz (485 kB)
-  Installing build dependencies ... done
-  Getting requirements to build wheel ... error
-  error: subprocess-exited-with-error
-  
-  × Getting requirements to build wheel did not run successfully.
-  │ exit code: 1
-  ╰─> [1 lines of output]
-      platform haiku1 is not supported
-      [end of output]
-  
-  note: This error originates from a subprocess, and is likely not a problem with pip.
-error: subprocess-exited-with-error
-
-× Getting requirements to build wheel did not run successfully.
-│ exit code: 1
-╰─> See above for output.
-
-note: This error originates from a subprocess, and is likely not a problem with pip.
-Could not install psutil, so telemetry will be missing some data. Continuing.
-```
-```
-Executing as root: pkgman install dbus_glib_devel gtk3_devel llvm12 nasm nodejs16
-  100% repochecksum-1 [65 bytes]
-Validating checksum for Haiku...done.
-  100% repochecksum-1 [64 bytes]
-Validating checksum for HaikuPorts...done.
-Encountered problems:
-problem 1: package llvm17-17.0.6-3 conflicts with llvm12 provided by llvm12-12.0.1-8
-  solution 1:
-    - allow deinstallation of llvm17-17.0.6-3
-  solution 2:
-    - do not install "providing llvm12"
-Please select a solution, skip the problem for now or quit.
-select [1...2/s/q]: 2
-Nothing to do.
-Your version of Rust (1.79.0) is new enough.
-
-Mozilla recommends using git-cinnabar to work with mozilla-central (or
-mozilla-unified).
-
-Would you like to run a few configuration steps to ensure Git is
-optimally configured? (Yn): n
-```
-```
-Will you be submitting commits to Mozilla? (Yn): n
-
-Paste the lines between the chevrons (>>> and <<<) into
-/boot/home/src/gecko-dev/mozconfig:
-
->>>
-
-<<<
-
-Your system should be ready to build Firefox for Desktop!
-
-~/src/gecko-dev> 
-```
+## How to build
 
 Basically, it is the Haiku version of [Building Firefox On Linux](https://firefox-source-docs.mozilla.org/setup/linux_build.html). There are some difference or tricky part.
 
 1. Checkout source code
     ```
-    ~src> git clone --filter=blob:none -b haiku102 https://github.com/kenz-gelsoft/gecko-dev.git
+    ~src> git clone --filter=blob:none -b haiku128 https://github.com/kenz-gelsoft/gecko-dev.git
     ```
     * Haiku sometimes fail to clone repo with such a large history. Specifying `--filter=blob:none` helps.
     * It takes about one hour,  consumes about 5GB of disk space.
@@ -171,21 +66,50 @@ Basically, it is the Haiku version of [Building Firefox On Linux](https://firefo
     * Choose 2. Artifact mode is not supported on Haiku.
     * Additionally, will be asked if you consent build-time data collection by Mozilla. You can decline this safely.
     ```
-    Collecting glean-sdk==44.1.1
+    Collecting glean-sdk==60.1.1
+      Using cached glean_sdk-60.1.1.tar.gz (228 kB)
+      Installing build dependencies ... error
+      error: subprocess-exited-with-error
+      
+      × pip subprocess to install build dependencies did not run successfully.
+      │ exit code: 1
+      ╰─> [739 lines of output]
     (snip)
+          [end of output]
+      
+      note: This error originates from a subprocess, and is likely not a problem with pip.
+    error: subprocess-exited-with-error
+
+    × pip subprocess to install build dependencies did not run successfully.
+    │ exit code: 1
+    ╰─> See above for output.
+
+    note: This error originates from a subprocess, and is likely not a problem with pip.
     Could not install glean-sdk, so telemetry will not be collected. Continuing.
     ```
     * Failed to build the glean-sdk, please ignore.
     * Glean is the telemetry library Mozilla uses, we don't use it (at least now).
     ```
-    Collecting psutil<=5.8.0,>=5.4.2
-      Using cached psutil-5.8.0.tar.gz (470 kB)
-    (snip)
-        platform haiku1 is not supported
-        ----------------------------------------
-    WARNING: Discarding https://files.pythonhosted.org/packages/54/24/aa854703715fa161110daa001afce75d21d1840e9ab5eb28708d6a5058b0/psutil-5.4.2.tar.gz#sha256=00a1f9ff8d1e035fba7bfdd6977fa8ea7937afdb4477339e5df3dba78194fe11 (from https://pypi.org/simple/psutil/). Command errored out with exit status 1: python setup.py egg_info Check the logs for full command output.
-    ERROR: Could not find a version that satisfies the requirement psutil<=5.8.0,>=5.4.2 (from versions: 0.1.1, 0.1.2, 0.1.3, 0.2.0, 0.2.1, 0.3.0, 0.4.0, 0.4.1, 0.5.0, 0.5.1, 0.6.0, 0.6.1, 0.7.0, 0.7.1, 1.0.0, 1.0.1, 1.1.0, 1.1.1, 1.1.2, 1.1.3, 1.2.0, 1.2.1, 2.0.0, 2.1.0, 2.1.1, 2.1.2, 2.1.3, 2.2.0, 2.2.1, 3.0.0, 3.0.1, 3.1.0, 3.1.1, 3.2.0, 3.2.1, 3.2.2, 3.3.0, 3.4.1, 3.4.2, 4.0.0, 4.1.0, 4.2.0, 4.3.0, 4.3.1, 4.4.0, 4.4.1, 4.4.2, 5.0.0, 5.0.1, 5.1.0, 5.1.1, 5.1.2, 5.1.3, 5.2.0, 5.2.1, 5.2.2, 5.3.0, 5.3.1, 5.4.0, 5.4.1, 5.4.2, 5.4.3, 5.4.4, 5.4.5, 5.4.6, 5.4.7, 5.4.8, 5.5.0, 5.5.1, 5.6.0, 5.6.1, 5.6.2, 5.6.3, 5.6.4, 5.6.5, 5.6.6, 5.6.7, 5.7.0, 5.7.1, 5.7.2, 5.7.3, 5.8.0, 5.9.0, 5.9.1, 5.9.2, 5.9.3, 5.9.4, 5.9.5)
-    ERROR: No matching distribution found for psutil<=5.8.0,>=5.4.2
+    Collecting psutil<=5.9.4,>=5.4.2
+      Using cached psutil-5.9.4.tar.gz (485 kB)
+      Installing build dependencies ... done
+      Getting requirements to build wheel ... error
+      error: subprocess-exited-with-error
+      
+      × Getting requirements to build wheel did not run successfully.
+      │ exit code: 1
+      ╰─> [1 lines of output]
+          platform haiku1 is not supported
+          [end of output]
+      
+      note: This error originates from a subprocess, and is likely not a problem with pip.
+    error: subprocess-exited-with-error
+
+    × Getting requirements to build wheel did not run successfully.
+    │ exit code: 1
+    ╰─> See above for output.
+
+    note: This error originates from a subprocess, and is likely not a problem with pip.
     Could not install psutil, so telemetry will be missing some data. Continuing.
     ```
     * bootstrap script try to find a version to compile, but all of these versions doesn't support Haiku, it fails.
@@ -196,59 +120,46 @@ Basically, it is the Haiku version of [Building Firefox On Linux](https://firefo
     ```
     * bootstrap script installs required python packages using pip.
     ```
-    Executing as root: pkgman install make pkgconf rust_bin
-    100% repochecksum-1 [65 bytes]
-    Validating checksum for Haiku...done.
-    100% repochecksum-1 [64 bytes]
-    Validating checksum for HaikuPorts...done.
-    make-4.1-5 from repository system is already installed.
-    pkgconf-1.5.3-1 from repository system is already installed.
-    rust_bin-1.69.0-1 from repository system is already installed.
-    Nothing to do.
     Executing as root: pkgman install dbus_glib_devel gtk3_devel llvm12 nasm nodejs16
-    100% repochecksum-1 [65 bytes]
+      100% repochecksum-1 [65 bytes]
     Validating checksum for Haiku...done.
-    100% repochecksum-1 [64 bytes]
+      100% repochecksum-1 [64 bytes]
     Validating checksum for HaikuPorts...done.
-    llvm12-12.0.1-7 from repository system is already installed.
-    nasm-2.14.02-2 from repository system is already installed.
-    dbus_glib_devel-0.110-2 from repository system is already installed.
-    gtk3_devel-3.24.36-1 from repository system is already installed.
-    nodejs16-16.11.1-1 from repository system is already installed.
+    Encountered problems:
+    problem 1: package llvm17-17.0.6-3 conflicts with llvm12 provided by llvm12-12.0.1-8
+      solution 1:
+        - allow deinstallation of llvm17-17.0.6-3
+      solution 2:
+        - do not install "providing llvm12"
+    Please select a solution, skip the problem for now or quit.
+    select [1...2/s/q]: 2
     Nothing to do.
     ```
     * bootstrap script installs (part of) required packages using Haiku's pkgman.
         * Please file a issue or ping me if your build fails with absense of some Haiku pacakges. I'll add them to required package list.
+        * If you have installed LLVM17 toolchain, then you will asked as above. You can choose deinstall LLVM17 and use LLVM12, or don't install LLVM12. We'll change this.
     ```
-    Your version of Mercurial (6.0.1) is sufficiently modern.
-    Your version of Rust (1.69.0) is new enough.
+    Your version of Rust (1.79.0) is new enough.
 
     Mozilla recommends using git-cinnabar to work with mozilla-central (or
     mozilla-unified).
 
     Would you like to run a few configuration steps to ensure Git is
-    optimally configured? (Yn): 
+    optimally configured? (Yn): n
     ```
     * Choose `N`. Maybe this will set up your git environment for upstreaming patches to Mozilla. But I've not yet tested.
     ```
-    Executing as root: pkgman install npm
-    100% repochecksum-1 [65 bytes]
-    Validating checksum for Haiku...done.
-    100% repochecksum-1 [64 bytes]
-    Validating checksum for HaikuPorts...done.
-    npm-8.10.0-1 from repository system is already installed.
-    Nothing to do.
-    Executing as root: pkgman install cbindgen
-    100% repochecksum-1 [65 bytes]
-    Validating checksum for Haiku...done.
-    100% repochecksum-1 [64 bytes]
-    Validating checksum for HaikuPorts...done.
-    cbindgen-0.20.0-1 from repository system is already installed.
-    Nothing to do.
-    Will you be submitting commits to Mozilla? (Yn): 
+    Will you be submitting commits to Mozilla? (Yn): n
     ```
     * Choose `N`. Maybe this will set up Mercurial or git-cinnabar to upstream patches to Mozilla. I've not yet tested this too.
     ```
+
+    Paste the lines between the chevrons (>>> and <<<) into
+    /boot/home/src/gecko-dev/mozconfig:
+
+    >>>
+
+    <<<
 
     Your system should be ready to build Firefox for Desktop!
 
@@ -262,7 +173,7 @@ Basically, it is the Haiku version of [Building Firefox On Linux](https://firefo
     * It may take long time, 3 hours or so, depending on your PC power.
     * Finally it spends 20-30GB of disk space when the build completes.
 
-## How to run
+## How to run (This and following steps needs to be updated!!)
 
 ```
 export MOZ_ANDROID_LIBDIR=your/checkout/dir/obj-ff-dbg/dist/bin/
