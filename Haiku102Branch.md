@@ -8,7 +8,8 @@ Now we moved development to `haiku128` branch based on `esr128` branch of the up
 
 ## Current status
 
-It compiles, but doesn't work. It immediately crashes. Waiting for [underlying Wayland compatibility layer will support EGL](https://github.com/X547/wayland-server/issues/6).
+* It compiles, but doesn't work. It immediately crashes. Waiting for [underlying Wayland compatibility layer will support EGL](https://github.com/X547/wayland-server/issues/6).
+* X512 managed to [open a window](https://github.com/kenz-gelsoft/gecko-dev/issues/11#issuecomment-2261525040), and [displays somewhat web page without font rendering](https://github.com/kenz-gelsoft/gecko-dev/issues/12#issuecomment-2263802838).
 
 ## Build prerequisite
 
