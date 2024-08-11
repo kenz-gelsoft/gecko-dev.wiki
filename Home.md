@@ -13,9 +13,21 @@ See [my Haiku forum post](https://discuss.haiku-os.org/t/progress-on-porting-fir
 
 ## Build prerequisite
 
-* **Memory:** (maybe) 8GB RAM required (failed with 4GB), 16GB RAM known to work (I tested).
+* **Memory:** (maybe) 8GB RAM required, 96GB RAM known to work (I tested).
 * **Disk Space:** At least 30GB of free disk space.
 * Python3, pip(3) installed.
+* `cbindgen` installed manually.
+  * `cargo install cbindgen --force`
+  * Haikuports version was too old to build firefox esr128 based branch.
+    ```
+     0:10.29 DEBUG: trying cbindgen: /bin/cbindgen
+     0:10.29 DEBUG: Executing: `/bin/cbindgen --version`
+     0:10.29 DEBUG: /bin/cbindgen has version 0.24.3
+     0:10.29 ERROR: cbindgen version 0.24.3 is too old. At least version 0.26.0 is required.
+     0:10.29 Please update using 'cargo install cbindgen --force' or running
+     0:10.29 './mach bootstrap', after removing the existing executable located at
+     0:10.29 /bin/cbindgen.
+    ```
 
 ## How to build
 
