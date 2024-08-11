@@ -30,7 +30,7 @@ See [my Haiku forum post](https://discuss.haiku-os.org/t/progress-on-porting-fir
      0:10.29 /bin/cbindgen.
     ```
 
-## How to build
+## How to build (This and following steps needs to be updated!!)
 
 Basically, it is the Haiku version of [Building Firefox On Linux](https://firefox-source-docs.mozilla.org/setup/linux_build.html). There are some difference or tricky part.
 
