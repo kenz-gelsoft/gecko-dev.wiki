@@ -17,8 +17,9 @@ See [my Haiku forum post](https://discuss.haiku-os.org/t/progress-on-porting-fir
 * **Disk Space:** At least 30GB of free disk space.
 * Python3, pip(3) installed.
 * `cbindgen` installed manually.
-  * `cargo install cbindgen --force`
-  * Haikuports version was too old to build firefox esr128 based branch.
+  1. Uninstall Haikuports' version's `cbindgen`
+  2. `cargo install cbindgen --force`
+  * as current Haikuports version was too old to build firefox esr128 based branch.
     ```
      0:10.29 DEBUG: trying cbindgen: /bin/cbindgen
      0:10.29 DEBUG: Executing: `/bin/cbindgen --version`
