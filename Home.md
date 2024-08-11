@@ -1,12 +1,15 @@
 # Firefox for Haiku OS
 
-I'm working to port the Firefox web browser to the [Haiku OS](https://www.haiku-os.org/).
+We're working to port the Firefox web browser to the [Haiku OS](https://www.haiku-os.org/).
 
 See [my Haiku forum post](https://discuss.haiku-os.org/t/progress-on-porting-firefox/13493) for the project progress.
 
 ## Current status
 
-It compiles, but doesn't work. It immediately crashes. Waiting for [underlying Wayland compatibility layer will support EGL](https://github.com/X547/wayland-server/issues/6).
+- It builds and run, but not usable at all yet.
+- It starts rendering a web content with UI, but some child processes crashes or hangs, it doesn't handle mouse operation, closing window crashes Haiku nightly ATM.<br>
+![it_shows_something](https://github.com/user-attachments/assets/949c0dde-2741-4258-ac8a-b4d5c6a39b64)
+
 
 ## Build prerequisite
 
