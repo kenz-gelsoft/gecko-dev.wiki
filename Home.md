@@ -1,6 +1,6 @@
-# Firefox for Haiku OS
+# Firefox for Haiku
 
-We're working to port the Firefox web browser to the [Haiku OS](https://www.haiku-os.org/).
+We're working to port the Firefox web browser to the [Haiku](https://www.haiku-os.org/).
 
 See [my Haiku forum post](https://discuss.haiku-os.org/t/progress-on-porting-firefox/13493) for the project progress.
 
