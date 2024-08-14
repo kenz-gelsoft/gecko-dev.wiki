@@ -180,8 +180,8 @@ export MOZ_ANDROID_LIBDIR=your/checkout/dir/obj-ff-dbg/dist/bin/
 export WAYLAND_DISPLAY=:0
 ./mach run
 ```
-* Set `MOZ_ANDROID_LIBDIR` environment variable to the directory built firefox binary. Normally this is obj-*/dist/bin in the source directory.
-* `ANDROID` sounds weird, due to re-using android code path to pass the build. We'll fix this.
+* ~~Set `MOZ_ANDROID_LIBDIR` environment variable to the directory built firefox binary. Normally this is obj-*/dist/bin in the source directory.~~
+* ~~`ANDROID` sounds weird, due to re-using android code path to pass the build. We'll fix this.~~ You don't need do this anymore. Thanks X512!
 
 This should crash at following callstack now.
 
